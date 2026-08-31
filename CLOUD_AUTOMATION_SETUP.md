@@ -5,9 +5,9 @@ The GitHub Actions workflow in `.github/workflows/spanish-scheduled-tasks.yml` r
 Add these GitHub Actions repository secrets under **Settings → Secrets and variables → Actions**:
 
 - `OPENAI_API_KEY` — an OpenAI Platform project API key.
-- `GMAIL_ADDRESS` — the Gmail address used to send the messages.
 - `GMAIL_APP_PASSWORD` — a Google App Password for that account (requires two-step verification).
-- `EMAIL_TO` — the destination email address. If omitted, the sender address is used.
+
+The sender and recipient are both preset to `shelleyxiexin@gmail.com` in the workflow.
 
 Optional repository variable:
 
