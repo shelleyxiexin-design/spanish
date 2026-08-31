@@ -1,0 +1,8 @@
+version = 1
+id = "spanish-listening-practice"
+kind = "heartbeat"
+name = "Spanish listening practice"
+prompt = "Every Thursday at 10:00 p.m. Hong Kong time, send an HTML email via Gmail to shelleyxiexin@gmail.com reminding me to complete 15 minutes of B2–C1 Spanish listening practice. Use authentic podcast, video, conversation, or story content—not tests or exam exercises. For now use Radio Ambulante's narrative story \"Señales de vida\". Include clearly labeled clickable links: direct MP3 audio https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/b3c9b6e7-72ba-45c4-aff9-b1e7012d213b/412bce96-9714-4947-89ed-b3a6010caa93/audio.mp3 and full matching Spanish transcript https://radioambulante.org/transcripcion/senales-de-vida-transcripcion. Also include the official episode page https://radioambulante.org/audio/senales-de-vida. Suggest listening for 10 minutes without reading, then replaying a difficult 5-minute section with the transcript."
+status = "ACTIVE"
+rrule = "RRULE:FREQ=WEEKLY;BYDAY=TH;BYHOUR=22;BYMINUTE=0;BYSECOND=0"
+

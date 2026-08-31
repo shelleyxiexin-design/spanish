@@ -1,0 +1,24 @@
+{
+  "name": "palabra",
+  "version": "1.0.0",
+  "description": "Add Spanish flashcards to your synced Palabra deck from ChatGPT.",
+  "author": {
+    "name": "Palabra"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Palabra",
+    "shortDescription": "Save Spanish vocabulary from any chat.",
+    "longDescription": "Create, check, and update Spanish flashcards in your private Palabra deck. Missing explanations and examples are completed before a confirmation preview.",
+    "developerName": "Palabra",
+    "category": "Productivity",
+    "capabilities": ["Write", "Sync"],
+    "brandColor": "#173126",
+    "defaultPrompt": [
+      "Add to Palabra: darse cuenta",
+      "Save this Spanish phrase to my Palabra deck.",
+      "Check whether echar de menos is already in Palabra."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

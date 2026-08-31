@@ -1,0 +1,8 @@
+version = 1
+id = "weekly-c1-spanish-grammar-clinic"
+kind = "heartbeat"
+name = "Weekly C1 Spanish grammar clinic"
+prompt = "Create this week's new C1-level, theme-based Spanish grammar clinic as a polished Word document designed to take about 20 minutes. For the run scheduled on September 1, 2026, focus on la voz media: uses of se with spontaneous or internally caused changes, affected subjects, lexical middle constructions, and contrasts with reflexive, passive, passive-se, impersonal-se, and accidental-se structures. Include contextual classification and reformulation tasks rather than terminology alone. After that dated run, rotate the real-world theme and grammar focus from previous weeks. Mix controlled practice, reformulation or error correction, and a short production task. Do not include the answer key in the learner document. Attach the .docx in this task and invite me to return the completed file for detailed correction covering accuracy, naturalness, register, and one personalised target for the following week."
+status = "ACTIVE"
+rrule = "RRULE:FREQ=WEEKLY;BYDAY=TU;BYHOUR=20;BYMINUTE=0"
+

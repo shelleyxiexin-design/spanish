@@ -1,0 +1,8 @@
+version = 1
+id = "spanish-weekend-reading"
+kind = "heartbeat"
+name = "Spanish weekend reading"
+prompt = "Every Saturday, select a real, authentic Spanish-language article suitable for C1 reading from a reputable news outlet, research institution, university, magazine, or other identifiable publisher. Do not generate or rewrite the article. Email shelleyxiexin@gmail.com using Gmail with: the article title, publisher, direct link to the original article, a quick-reference sheet explaining potentially difficult phrases, concise comprehension questions, a 150–200 word writing prompt, and instructions to write a short Spanish summary and note five reusable expressions. Do not reproduce the full copyrighted article in the email. After sending, post a brief confirmation in this task naming the selected article."
+status = "ACTIVE"
+rrule = "FREQ=WEEKLY;BYDAY=SA;BYHOUR=10;BYMINUTE=0"
+

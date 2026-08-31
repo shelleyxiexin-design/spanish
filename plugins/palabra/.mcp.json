@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "palabra": {
+      "type": "http",
+      "url": "https://palabra-spanish-vocabulary.shelleyxiexin.chatgpt.site/mcp"
+    }
+  }
+}
