@@ -1,0 +1,63 @@
+name: Spanish scheduled tasks
+
+on:
+  schedule:
+    # GitHub cron is UTC. Hong Kong is UTC+8 year-round.
+    - cron: "0 12 * * 2" # Tuesday 20:00 HKT: grammar clinic
+    - cron: "0 14 * * 4" # Thursday 22:00 HKT: listening practice
+    - cron: "0 2 * * 6"  # Saturday 10:00 HKT: weekend reading
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task to test manually
+        required: true
+        type: choice
+        options:
+          - listening
+          - reading
+          - grammar
+
+permissions:
+  contents: read
+
+jobs:
+  run-task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install openai python-docx
+      - name: Select scheduled task
+        id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_TASK: ${{ inputs.task }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            task="$MANUAL_TASK"
+          elif [ "$SCHEDULE" = "0 12 * * 2" ]; then
+            task="grammar"
+          elif [ "$SCHEDULE" = "0 14 * * 4" ]; then
+            task="listening"
+          elif [ "$SCHEDULE" = "0 2 * * 6" ]; then
+            task="reading"
+          else
+            echo "Unknown schedule: $SCHEDULE" >&2
+            exit 1
+          fi
+          echo "task=$task" >> "$GITHUB_OUTPUT"
+      - name: Run task
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.4' }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python scripts/cloud_tasks.py "${{ steps.select.outputs.task }}"
+
